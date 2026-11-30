@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coal-Mine Metaverse — WebXR Client</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a1626;overflow:hidden;font-family:Consolas,"Courier New",monospace;color:#cdd}
+  #splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0a1626;transition:opacity .6s}
+  #splash.hidden{opacity:0;pointer-events:none}
+  #splash .logo{font-size:30px;letter-spacing:.4em;color:#4a90ff;font-weight:bold}
+  #splash .bar{width:340px;height:3px;background:#1b2c44;border-radius:2px;overflow:hidden}
+  #splash .fill{height:100%;width:40%;background:linear-gradient(90deg,#4a90ff,#2ad);animation:slide 1.4s ease-in-out infinite}
+  @keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+  #splash .msg{font-size:13px;color:#7f8ca6;letter-spacing:.2em}
+  #hud{position:fixed;left:10px;top:10px;z-index:10;font-size:13px;line-height:1.5;background:rgba(0,0,0,.45);padding:8px 12px;border-radius:8px;pointer-events:none}
+  #status{color:#ffd24a}
+  #hint{position:fixed;right:10px;bottom:10px;z-index:10;font-size:12px;color:#5f7193;text-align:right}
+  .entityPanel{position:fixed;top:70px;right:16px;z-index:20;width:240px;display:none;background:rgba(13,28,48,.96);border:1px solid #294a6e;border-radius:12px;padding:12px 14px;color:#dde7f5;box-shadow:0 8px 30px rgba(0,0,0,.5);font-size:13px}
+  .entityPanel.show{display:block}
+  .ep-head{display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:#7fb4ff;font-size:16px;margin-bottom:8px}
+  .ep-x{background:none;border:none;color:#9ab;font-size:20px;cursor:pointer;line-height:1}
+  .ep-row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid #1b2c44}
+  .ep-row b{color:#fff}
+  .ep-ctl{margin:10px 0 6px}
+  .ep-ctl label{display:block;margin-bottom:4px;color:#bcd}
+  .ep-ctl input[type=range]{width:100%}
+  .ep-btn{width:100%;margin-top:8px;padding:7px;border:none;border-radius:8px;cursor:pointer;background:#3a6ea5;color:#fff;font-family:inherit;font-size:13px}
+  .ep-btn.off{background:#7d3a3a}
+  .arrow{display:inline-block;color:#7fd0ff}
+  .ep-sub{margin-top:10px;color:#7fb4ff;font-weight:bold;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  .ep-list{margin-top:4px;max-height:140px;overflow-y:auto}
+  .ep-list .ep-row span{color:#cfe0f5}
+  .ep-list .near b{color:#43c463}
+  .ep-empty{color:#7f8ca6;padding:4px 0;font-style:italic}
+  /* lifecycle toasts (bottom-right, above the hint) */
+  #toasts{position:fixed;right:14px;bottom:54px;z-index:40;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+  .toast{background:rgba(13,28,48,.96);border:1px solid #294a6e;border-left:4px solid #43c463;border-radius:8px;padding:9px 13px;color:#dde7f5;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;transform:translateX(22px);transition:opacity .25s ease,transform .25s ease;max-width:300px}
+  .toast.show{opacity:1;transform:translateX(0)}
+  .toast.dump{border-left-color:#ffb020}
+  .toast b{color:#fff}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="splash"><div class="logo">⛏ COAL MINE METAVERSE</div><div class="bar"><div class="fill"></div></div><div class="msg" id="splashMsg">Connecting to spatial server…</div></div>
+<div id="hud"><b style="color:#43c463">BUILD 13</b> ⛏ Coal-Mine Metaverse | <span id="status">connecting…</span><br/><span id="stats"></span></div>
+<div id="hint">drag to orbit · <b>click a truck/tower</b> for its dashboard · <b>P</b> panel · <b>C</b> charts · <b>L</b> links · <b>K</b> Kalman</div>
+<div id="diag" style="position:fixed;left:10px;bottom:10px;z-index:10;font-size:12px;color:#9ab;background:rgba(0,0,0,.45);padding:5px 9px;border-radius:6px"></div>
+<div id="toasts"></div>
+
+<div id="truckPanel" class="entityPanel">
+  <div class="ep-head"><span id="tkTitle">Truck</span><button class="ep-x" data-close="truck">×</button></div>
+  <div class="ep-row"><span>Speed</span><b id="tkSpeed">–</b></div>
+  <div class="ep-row"><span>State</span><b id="tkState">–</b></div>
+  <div class="ep-row"><span>Load</span><b id="tkLoad">–</b></div>
+  <div class="ep-row"><span>Mass</span><b id="tkMass">–</b></div>
+  <div class="ep-row"><span>Payload</span><b id="tkPayload">–</b></div>
+  <div class="ep-row"><span>Connected tower</span><b id="tkTower">–</b></div>
+  <div class="ep-row"><span>Override</span><b id="tkOv">auto</b></div>
+  <div class="ep-ctl"><label>Set speed <b id="tkSetVal">55</b> km/h (max 80)</label><input id="tkSpeedSlider" type="range" min="0" max="80" value="55"></div>
+  <button class="ep-btn off" id="tkStop">■ Stop this truck</button>
+  <button class="ep-btn" id="tkAuto">Clear override (auto)</button>
+</div>
+<div id="towerPanel" class="entityPanel">
+  <div class="ep-head"><span id="twTitle">Tower</span><button class="ep-x" data-close="tower">×</button></div>
+  <div class="ep-row"><span>Battery</span><b id="twBatt">–</b></div>
+  <div class="ep-row"><span>Status</span><b id="twStatus">–</b></div>
+  <div class="ep-row"><span>Trucks connected</span><b id="twConn">–</b></div>
+  <div class="ep-row"><span>Direction</span><b id="twDir">–</b> <span id="twArrow" class="arrow">→</span></div>
+  <div class="ep-row"><span>Target</span><b id="twTarget">–</b></div>
+  <div class="ep-ctl"><label>Comm radius <b id="twCommVal">250</b> m</label><input id="twCommSlider" type="range" min="20" max="600" value="250"></div>
+  <div class="ep-ctl"><label>Tower speed <b id="twSpeedVal">3.5</b> m/s</label><input id="twSpeedSlider" type="range" min="0.5" max="15" step="0.1" value="3.5"></div>
+  <div class="ep-sub">Connected trucks (by distance)</div>
+  <div id="twTruckList" class="ep-list"></div>
+  <button class="ep-btn" id="twPower">Turn OFF</button>
+  <button class="ep-btn" id="twReset">Reset this battery</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { VRButton }      from 'three/addons/webxr/VRButton.js';
+
+// ── EASY SETTINGS (colours / layout) ─────────────────────────────
+const BG_COLOR=0x0a1626, GRID1=0x2f4f7a, GRID2=0x1b3252, ROAD_COLOR=0x9a8f7a;
+const ROAD_WIDTH_M=12, ROAD_EXAG=3.0, EMPTY_COL=0x1e6fd8, LOADED_COL=0xc87800;
+const TABLE=4.4, TABLE_H=1.0, ELEV=1.8, TRUCK_S=1.0;
+
+const WS_URL=`ws://${location.hostname||'localhost'}:8765`;
+
+// ── state ─────────────────────────────────────────────────────────
+let MAP=null, ws=null, buffer=[], latestStats=null, renderClock=null, lastNow=performance.now();
+let panelOpen=true, chartsOpen=true, linksOn=true, ghostsOn=false, prevSimSpeed=3.0;
+let selectedTruck=null, selectedTower=null, dragging=null, mouseDown=false, lastSend=0;
+let downX=0,downY=0,moved=false;
+let framesRcvd=0, lastRx=0, lastSimT=0, prevSimT=-1, simAdvancing=false;
+const trucks=new Map(), towers=new Map(), ghosts=new Map(), interactables=[];
+const towerBattHist=new Map(), towerColors=new Map(), truckSpeedHist=new Map(), avgSpeedHist=[];
+const CHART_MAXLEN=180;
+const $=id=>document.getElementById(id);
+const setSplash=t=>{const e=$('splashMsg'); if(e)e.textContent=t;};
+const setStatus=(t,c)=>{const e=$('status'); if(e){e.textContent=t; e.style.color=c;}};
+// ── lifecycle toasts (one-shot, de-duplicated by truck id + event time) ──
+const seenEvents=new Set();
+function pushToast(html,kind){ const box=$('toasts'); if(!box) return;
+  const el=document.createElement('div'); el.className='toast'+(kind==='dumped'?' dump':'');
+  el.innerHTML=html; box.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(),320); },4000);
+  while(box.children.length>6) box.removeChild(box.firstChild); }
+function handleEvents(frame){ if(!frame||!frame.trucks) return;
+  for(const t of frame.trucks){ const e=t.event; if(!e) continue;
+    const key=t.id+'|'+e.type+'|'+e.t;
+    if(seenEvents.has(key)) continue; seenEvents.add(key);
+    if(seenEvents.size>500){ seenEvents.clear(); seenEvents.add(key); }
+    if(e.type==='loaded') pushToast('<b>Truck '+t.id+'</b> — loaded '+e.tonnes+' t, heading to dump','loaded');
+    else if(e.type==='dumped') pushToast('<b>Truck '+t.id+'</b> — dumped '+e.tonnes+' t at '+(e.node||'?'),'dumped'); } }
+
+// ── renderer / scene ──────────────────────────────────────────────
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth,innerHeight);
+renderer.xr.enabled=true; renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+document.body.appendChild(VRButton.createButton(renderer));
+
+const scene=new THREE.Scene(); scene.background=new THREE.Color(BG_COLOR); scene.fog=new THREE.Fog(BG_COLOR,10,26);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.05,100); camera.position.set(0,TABLE_H+2.3,5.4);
+const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,TABLE_H,0); controls.update();
+scene.add(new THREE.HemisphereLight(0xcfe0ff,0x14202f,1.15));
+const dl=new THREE.DirectionalLight(0xffffff,1.4); dl.position.set(3,7,2); scene.add(dl);
+
+const world=new THREE.Group(); world.position.set(0,TABLE_H,0); scene.add(world);
+const tableR=TABLE*0.62;
+const grid=new THREE.PolarGridHelper(tableR,16,8,64,GRID1,GRID2); grid.material.transparent=true; grid.material.opacity=0.5; world.add(grid);
+
+// comm links
+const linkGeom=new THREE.BufferGeometry(); linkGeom.setAttribute('position',new THREE.BufferAttribute(new Float32Array(0),3));
+const linkLines=new THREE.LineSegments(linkGeom,new THREE.LineBasicMaterial({color:0x3fa9ff,transparent:true,opacity:0.28})); linkLines.frustumCulled=false; world.add(linkLines);
+
+// yellow ring that snaps onto the clicked entity (clear click feedback)
+const selRing=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.012,8,32),new THREE.MeshBasicMaterial({color:0xffe14a}));
+selRing.rotation.x=Math.PI/2; selRing.visible=false; world.add(selRing);
+
+console.log('%c⛏ COAL MINE METAVERSE — BUILD 13 (live dashboards) loaded','color:#4a90ff;font-size:15px;font-weight:bold');
+
+// ── coordinate mapping (sim x→world x, sim y→world z, sim z→world y) ──
+function simToWorld(x,y,z){ return new THREE.Vector3((x-MAP.cx)*MAP.scale,(z-MAP.cz)*MAP.scale*ELEV,(y-MAP.cy)*MAP.scale); }
+function buildMap(b){ const[mnx,mny,mnz]=b.min,[mxx,mxy,mxz]=b.max; const span=Math.max(mxx-mnx,mxy-mny)||1;
+  MAP={scale:TABLE/span,cx:(mnx+mxx)/2,cy:(mny+mxy)/2,cz:(mnz+mxz)/2}; }
+
+// ── factories ─────────────────────────────────────────────────────
+function makeTruck(){
+  const g=new THREE.Group(); g.rotation.order='YXZ'; const s=TRUCK_S;
+  const body=new THREE.Mesh(new THREE.BoxGeometry(0.06*s,0.03*s,0.10*s),new THREE.MeshStandardMaterial({color:EMPTY_COL,metalness:.35,roughness:.5})); body.position.y=0.02*s; g.add(body);
+  const cab=new THREE.Mesh(new THREE.BoxGeometry(0.05*s,0.025*s,0.03*s),new THREE.MeshStandardMaterial({color:0x0c2c57})); cab.position.set(0,0.038*s,0.045*s); g.add(cab);
+  const arrow=new THREE.Mesh(new THREE.ConeGeometry(0.018*s,0.05*s,12),new THREE.MeshStandardMaterial({color:0x9fc0ff,emissive:0x3a6fd0,emissiveIntensity:.4})); arrow.rotation.x=Math.PI/2; arrow.position.set(0,0.02*s,0.085*s); g.add(arrow);
+  const hb=new THREE.Mesh(new THREE.SphereGeometry(0.14,8,6),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})); hb.position.y=0.03*s; g.add(hb);
+  g.userData.body=body; return g;
+}
+function makeTower(rgb){
+  const g=new THREE.Group(); const col=new THREE.Color(rgb[0]/255,rgb[1]/255,rgb[2]/255);
+  const mast=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.014,0.2,8),new THREE.MeshStandardMaterial({color:0x6677aa,metalness:.6,roughness:.4})); mast.position.y=0.1; g.add(mast);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.026,16,12),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.6})); head.position.y=0.21; g.add(head);
+  const cm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{uColor:{value:col}},
+    vertexShader:`varying vec3 vN;varying vec3 vV;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`,
+    fragmentShader:`uniform vec3 uColor;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-max(dot(vN,vV),0.),2.5);gl_FragColor=vec4(uColor,0.05+f*0.5);}`});
+  const comm=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),cm); comm.position.y=0.1; g.add(comm);
+  const bat=makeLabel(384,128); bat.position.set(0,0.30,0); bat.scale.set(0.22,0.073,1); g.add(bat);
+  const hb=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.34,8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})); hb.position.y=0.13; g.add(hb);
+  g.userData.comm=comm; g.userData.head=head; g.userData.bat=bat; return g;
+}
+function makeLabel(w=512,h=128){ const c=document.createElement('canvas'); c.width=w; c.height=h; const tex=new THREE.CanvasTexture(c); tex.anisotropy=4;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false})); s.userData={ctx:c.getContext('2d'),tex,w,h}; return s; }
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function drawBattery(spr,id,pct,active){ const {ctx,tex,w,h}=spr.userData; ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='rgba(0,0,0,.6)'; rr(ctx,0,0,w,h,14); ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='bold 40px Consolas'; ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.fillText('Tower '+id,16,46);
+  if(!active){ ctx.fillStyle='#ff6b6b'; ctx.font='bold 34px Consolas'; ctx.textAlign='right'; ctx.fillText('OFF',w-16,46); tex.needsUpdate=true; return; }
+  ctx.strokeStyle='#9aa'; ctx.lineWidth=2; ctx.strokeRect(16,64,300,40);
+  ctx.fillStyle=pct>60?'#43c463':pct>25?'#ffb020':'#ff3b3b'; ctx.fillRect(19,67,294*(pct/100),34);
+  ctx.fillStyle='#fff'; ctx.font='bold 34px Consolas'; ctx.textAlign='right'; ctx.fillText(pct.toFixed(0)+'%',w-16,98); tex.needsUpdate=true;
+}
+function ensureTruck(id){ let m=trucks.get(id); if(!m){ m=makeTruck(); m.userData.entType='truck'; m.userData.entId=id; world.add(m); trucks.set(id,m);} return m; }
+function ensureTower(id,c){ let m=towers.get(id); if(!m){ m=makeTower(c||[230,60,60]); m.userData.entType='tower'; m.userData.entId=id; world.add(m); towers.set(id,m);} return m; }
+function ensureGhost(id){ let m=ghosts.get(id); if(!m){ m=new THREE.Mesh(new THREE.SphereGeometry(0.02,10,8),new THREE.MeshBasicMaterial({color:0xff39c0,transparent:true,opacity:.7,depthTest:false})); world.add(m); ghosts.set(id,m);} return m; }
+function prune(map,ids){ for(const[id,m] of map) if(!ids.has(id)){ world.remove(m); map.delete(id); } }
+
+// ── static map ────────────────────────────────────────────────────
+const roadMat=new THREE.MeshStandardMaterial({color:ROAD_COLOR,roughness:.95,metalness:0,side:THREE.DoubleSide});
+function ribbon(pts,hw){ if(pts.length<2) return null; const pos=[],idx=[];
+  for(let i=0;i<pts.length;i++){ const pv=pts[Math.max(0,i-1)],nx=pts[Math.min(pts.length-1,i+1)];
+    const d=new THREE.Vector3().subVectors(nx,pv); d.y=0; if(d.lengthSq()<1e-9)d.set(0,0,1); d.normalize();
+    const pp=new THREE.Vector3(-d.z,0,d.x).multiplyScalar(hw);
+    pos.push(pts[i].x+pp.x,pts[i].y+0.006,pts[i].z+pp.z, pts[i].x-pp.x,pts[i].y+0.006,pts[i].z-pp.z); }
+  for(let i=0;i<pts.length-1;i++){ const a=i*2,b=i*2+1,c=(i+1)*2,e=(i+1)*2+1; idx.push(a,b,c,b,e,c); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g,roadMat); }
+function buildStatic(init){
+  buildMap(init.bounds); const hw=(ROAD_WIDTH_M*MAP.scale*ROAD_EXAG)/2;
+  const polys = (init.roads&&init.roads.length)? init.roads.map(p=>p.map(q=>simToWorld(q[0],q[1],q[2])))
+    : init.chains.map(ch=>ch.map(n=>init.nodes[n]).filter(Boolean).map(nd=>simToWorld(nd[0],nd[1],nd[2])));
+  for(const pl of polys){ const m=ribbon(pl,hw); if(m) world.add(m); }
+  const mk=(names,color)=>{ const geo=new THREE.CylinderGeometry(0.018,0.018,0.05,12),mat=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.5});
+    for(const n of names){ const nd=init.nodes[n]; if(!nd)continue; const m=new THREE.Mesh(geo,mat); m.position.copy(simToWorld(nd[0],nd[1],nd[2])); m.position.y+=0.025; world.add(m); } };
+  mk(init.load_zones||[],0x2ecc71); mk(init.dump_zones||[],0xffb000);
+}
+
+// ── network ───────────────────────────────────────────────────────
+function connect(){ setSplash('Connecting to spatial server…'); ws=new WebSocket(WS_URL);
+  ws.onopen=()=>{ setStatus('connected','#43c463'); setSplash('Loading mine map…'); };
+  ws.onclose=()=>{ setStatus('disconnected — retrying…','#ff6b6b'); setSplash('Reconnecting…'); $('splash').classList.remove('hidden'); renderClock=null; setTimeout(connect,1500); };
+  ws.onerror=()=>setStatus('error','#ff6b6b');
+  ws.onmessage=ev=>{ let m; try{m=JSON.parse(ev.data);}catch{return;}
+    if(m.type==='init'){ buildStatic(m); setStatus('streaming','#43c463'); $('splash').classList.add('hidden'); syncParams(); }
+    else if(m.type==='telemetry'){ buffer.push({at:performance.now()/1000,ts:m.data.timestamp,frame:m.data}); if(buffer.length>16)buffer.shift(); latestStats=m.data.stats; pushChart(m.data); handleEvents(m.data);
+      framesRcvd++; lastRx=performance.now(); prevSimT=lastSimT; lastSimT=m.data.timestamp; if(lastSimT>prevSimT) simAdvancing=true; } };
+}
+function sendCommand(a,v){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({action:a,value:v})); }
+function sendRaw(o){ if(ws&&ws.readyState===1) ws.send(JSON.stringify(o)); }
+function syncParams(){ interactables.forEach(o=>{ if(o.type==='slider') sendCommand(o.action,o.value); }); }
+
+// ── playback clock + per-entity update ────────────────────────────
+function bracket(dt){
+  if(buffer.length<2){ const L=buffer[buffer.length-1]; return [L,L,0]; }
+  const first=buffer[0],last=buffer[buffer.length-1];
+  const spacing=(last.ts-first.ts)/(buffer.length-1)||0.033;
+  const DELAY=Math.max(0.05,spacing*2.2);
+  const rate=(last.ts-first.ts)/Math.max(1e-3,(last.at-first.at));
+  if(renderClock===null) renderClock=last.ts-DELAY; else renderClock+=dt*rate;
+  const target=last.ts-DELAY;
+  if(Math.abs(target-renderClock)>Math.max(0.5,spacing*5)) renderClock=target;
+  renderClock=THREE.MathUtils.clamp(renderClock,first.ts,last.ts);
+  let a=first,b=last; for(let i=0;i<buffer.length-1;i++){ if(buffer[i].ts<=renderClock&&buffer[i+1].ts>=renderClock){ a=buffer[i]; b=buffer[i+1]; break; } }
+  const f=THREE.MathUtils.clamp((renderClock-a.ts)/Math.max(1e-6,(b.ts-a.ts)),0,1);
+  return [a,b,f];
+}
+function shortAngle(cur,tgt,k){ let d=tgt-cur; d=Math.atan2(Math.sin(d),Math.cos(d)); return cur+d*k; }
+function lerpAngle(a0,a1,f){ let d=a1-a0; d=Math.atan2(Math.sin(d),Math.cos(d)); return a0+d*f; }
+function mapBy(arr){ const m=new Map(); for(const t of arr) m.set(t.id,t); return m; }
+
+function updateTrucks(a,b,f,dt){
+  const aBy=mapBy(a.frame.trucks); const ids=new Set();
+  const k=1-Math.exp(-dt*9);
+  for(const tb of b.frame.trucks){ const id=tb.id; ids.add(id);
+    const ta=aBy.get(id)||tb; const m=ensureTruck(id);
+    const pos=simToWorld(...ta.position).lerp(simToWorld(...tb.position),f);
+    // Orientation from the truck's REAL physics heading (car.angle), mapped to
+    // world yaw. sim heading θ → world yaw (π/2 − θ) because sim-y maps to
+    // world-z. This aligns the truck body with the road (no more 90° sideways),
+    // and is stable even when the truck is barely moving.
+    const ang=lerpAngle((ta.angle!==undefined?ta.angle:tb.angle),tb.angle,f);
+    const yawT=Math.PI/2-ang;
+    m.userData.yaw=(m.userData.yaw===undefined)?yawT:shortAngle(m.userData.yaw,yawT,Math.min(1,k*1.5));
+    // gentle pitch so trucks tip with the terrain as they climb/descend
+    if(m.userData.prev){
+      const dy=pos.y-m.userData.prev.y, dx=pos.x-m.userData.prev.x, dz=pos.z-m.userData.prev.z;
+      const horiz=Math.hypot(dx,dz);
+      const pitchT=horiz>0.0008?Math.atan2(dy,horiz):(m.userData.pitch||0)*(1-k);
+      m.userData.pitch=(m.userData.pitch||0)+(pitchT-(m.userData.pitch||0))*k;
+    }
+    m.userData.prev=pos.clone();
+    m.position.copy(pos);
+    m.rotation.y=m.userData.yaw||0; m.rotation.x=-(m.userData.pitch||0);
+    if(m.userData.body) m.userData.body.material.color.setHex(tb.loaded?LOADED_COL:EMPTY_COL);
+  }
+  prune(trucks,ids);
+  separate();
+}
+function separate(){ const arr=[...trucks.values()],minD=0.12;
+  for(let i=0;i<arr.length;i++) for(let j=i+1;j<arr.length;j++){
+    const A=arr[i].position,B=arr[j].position; let dx=B.x-A.x,dz=B.z-A.z,d=Math.hypot(dx,dz);
+    if(d>1e-5&&d<minD){ const p=(minD-d)/2,ux=dx/d,uz=dz/d; A.x-=ux*p;A.z-=uz*p;B.x+=ux*p;B.z+=uz*p; }
+    else if(d<=1e-5){ A.x+=0.02; } } }
+
+function updateTowers(a,b,f){
+  const aBy=mapBy(a.frame.towers); const ids=new Set();
+  for(const tb of b.frame.towers){ const id=tb.id; ids.add(id);
+    const ta=aBy.get(id)||tb; const m=ensureTower(id,tb.color);
+    m.position.copy(simToWorld(...ta.position).lerp(simToWorld(...tb.position),f));
+    const active=tb.active!==false;
+    const cr=(tb.comm_radius_m||(latestStats&&latestStats.comm_radius_m)||250)*MAP.scale;
+    m.userData.commWorld=cr; m.userData.active=active;
+    m.userData.comm.scale.setScalar(cr); m.userData.comm.visible=active;
+    if(m.userData.head) m.userData.head.material.emissiveIntensity=active?0.6:0.0;
+    drawBattery(m.userData.bat,id,tb.battery_pct,active);
+  }
+  prune(towers,ids);
+}
+function updateGhosts(a,b,f){
+  if(!ghostsOn){ for(const g of ghosts.values()) g.visible=false; return; }
+  const aBy=mapBy(a.frame.trucks); const ids=new Set();
+  for(const tb of b.frame.trucks){ if(!tb.est) continue; const id=tb.id; ids.add(id);
+    const ta=aBy.get(id)||tb; const g=ensureGhost(id);
+    g.position.copy(simToWorld(...(ta.est||ta.position)).lerp(simToWorld(...tb.est),f)); g.visible=true; }
+  for(const[id,g] of ghosts) if(!ids.has(id)) g.visible=false;
+}
+function updateLinks(){ linkLines.visible=linksOn; if(!linksOn) return; const pts=[];
+  for(const tm of towers.values()){ if(tm.userData.active===false) continue; const r=tm.userData.commWorld||0.5;
+    for(const cm of trucks.values()) if(tm.position.distanceTo(cm.position)<=r) pts.push(tm.position.x,tm.position.y,tm.position.z,cm.position.x,cm.position.y,cm.position.z); }
+  linkGeom.setAttribute('position',new THREE.Float32BufferAttribute(pts,3)); }
+
+function refreshSelected(b){
+  if(selectedTruck!=null){ const d=b.frame.trucks.find(t=>t.id===selectedTruck); if(d) updateTruckPanel(d); else closePanel('truck'); }
+  if(selectedTower!=null){ const d=b.frame.towers.find(t=>t.id===selectedTower); if(d) updateTowerPanel(d); else closePanel('tower'); }
+}
+function refreshHUD(b){ if(!latestStats) return; const s=$('stats'),al=latestStats.algorithms||{};
+  if(s) s.innerHTML=`t=${b.frame.timestamp.toFixed(0)}s trucks=${latestStats.truck_count} (${latestStats.moving_trucks} moving) towers=${latestStats.tower_count} avg=${latestStats.avg_battery_pct.toFixed(1)}% σ=${latestStats.battery_stddev}%`
+    +`<br><span style="color:#7fd0ff">algos:</span> ${al.tower_placement||'?'} · ${al.tower_routing||'?'} · ${al.truck_global||'?'}/${al.truck_local||'?'}`; }
+
+// ── charts ────────────────────────────────────────────────────────
+function rgbHex(a){ return '#'+a.map(v=>Math.max(0,Math.min(255,v|0)).toString(16).padStart(2,'0')).join(''); }
+function pushChart(d){
+  for(const tw of d.towers){ if(!towerBattHist.has(tw.id)){ towerBattHist.set(tw.id,[]); towerColors.set(tw.id,rgbHex(tw.color||[230,60,60])); } const a=towerBattHist.get(tw.id); a.push(tw.battery_pct); if(a.length>CHART_MAXLEN)a.shift(); }
+  for(const id of [...towerBattHist.keys()]) if(!d.towers.some(t=>t.id===id)){ towerBattHist.delete(id); towerColors.delete(id); }
+  for(const t of d.trucks){ if(!truckSpeedHist.has(t.id)) truckSpeedHist.set(t.id,[]); const a=truckSpeedHist.get(t.id); a.push(t.speed_kmh); if(a.length>CHART_MAXLEN)a.shift(); }
+  for(const id of [...truckSpeedHist.keys()]) if(!d.trucks.some(t=>t.id===id)) truckSpeedHist.delete(id);
+  const avg=d.trucks.reduce((s,t)=>s+t.speed_kmh,0)/Math.max(1,d.trucks.length); avgSpeedHist.push(avg); if(avgSpeedHist.length>CHART_MAXLEN)avgSpeedHist.shift();
+}
+function gridLines(ctx,x,y,cw,ch,ymax,title){ ctx.strokeStyle='#22344e'; ctx.lineWidth=1; ctx.font='20px Consolas'; ctx.textAlign='right'; ctx.fillStyle='#5e7090'; ctx.textBaseline='alphabetic';
+  for(let g=0;g<=4;g++){ const gy=y+ch-(g/4)*ch; ctx.beginPath(); ctx.moveTo(x,gy); ctx.lineTo(x+cw,gy); ctx.stroke(); ctx.fillText((ymax*g/4).toFixed(0),x-8,gy+6); }
+  ctx.fillStyle='#cfe0f5'; ctx.textAlign='left'; ctx.font='bold 26px Consolas'; ctx.fillText(title,x,y-12); }
+function series(ctx,arr,x,y,cw,ch,ymax,color,lw,al){ if(arr.length<2)return; ctx.save(); ctx.globalAlpha=al; ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.beginPath();
+  arr.forEach((v,i)=>{ const px=x+(i/(CHART_MAXLEN-1))*cw, py=y+ch-(Math.min(Math.max(v,0),ymax)/ymax)*ch; i?ctx.lineTo(px,py):ctx.moveTo(px,py); }); ctx.stroke(); ctx.restore(); }
+function drawCharts(){ const {ctx,tex,w,h}=chartSpr.userData; ctx.clearRect(0,0,w,h); ctx.fillStyle='rgba(8,18,32,.96)'; ctx.fillRect(0,0,w,h);
+  const X=70,CW=820;
+  gridLines(ctx,X,46,CW,230,100,'Battery % — per tower');
+  const ids=[...towerBattHist.keys()].sort((a,b)=>(+a)-(+b));
+  for(const id of ids) series(ctx,towerBattHist.get(id),X,46,CW,230,100,towerColors.get(id),3,1);
+  let lx=X+CW+12,ly=52; ctx.font='20px Consolas'; ctx.textAlign='left'; ctx.textBaseline='middle';
+  for(const id of ids){ const a=towerBattHist.get(id),cur=a.length?a[a.length-1]:0; ctx.fillStyle=towerColors.get(id); ctx.fillRect(lx,ly-7,16,14); ctx.fillStyle='#cfe0f5'; ctx.fillText('T'+id+' '+cur.toFixed(0)+'%',lx+22,ly); ly+=26; }
+  let maxV=10; for(const a of truckSpeedHist.values()) for(const v of a) if(v>maxV)maxV=v; for(const v of avgSpeedHist) if(v>maxV)maxV=v;
+  const ymax=Math.max(20,Math.ceil(maxV/10)*10);
+  gridLines(ctx,X,350,CW,230,ymax,'Speed km/h — per truck (avg bold)');
+  for(const a of truckSpeedHist.values()) series(ctx,a,X,350,CW,230,ymax,'#6f86b8',1.5,0.45);
+  series(ctx,avgSpeedHist,X,350,CW,230,ymax,'#4a90ff',4,1);
+  const ca=avgSpeedHist.length?avgSpeedHist[avgSpeedHist.length-1]:0; ctx.fillStyle='#4a90ff'; ctx.textAlign='right'; ctx.font='bold 24px Consolas'; ctx.textBaseline='alphabetic'; ctx.fillText('avg '+ca.toFixed(1)+' km/h',X+CW,338);
+  tex.needsUpdate=true; }
+
+// ── side control panel ────────────────────────────────────────────
+const PANEL_W=1.5,ROW=0.115,panelX=tableR+1.2;
+const panel=new THREE.Group(); panel.position.set(panelX,TABLE_H+0.55,0.2); panel.rotation.y=-Math.PI/3.2; scene.add(panel);
+let panelTop=0;
+function rowY(){ const y=panelTop; panelTop-=ROW; return y; }
+function pLabel(text,x,y,sx,sy,al,col,size){ const s=makeLabel(512,128); pDraw(s,text,al,col,size); s.position.set(x,y,0.012); s.scale.set(sx,sy,1); panel.add(s); return s; }
+function pDraw(s,text,al='left',col='#e6edf6',size=46){ const {ctx,tex,w,h}=s.userData; ctx.clearRect(0,0,w,h); ctx.fillStyle=col; ctx.font='bold '+size+'px Consolas'; ctx.textAlign=al; ctx.textBaseline='middle'; ctx.fillText(text,al==='left'?8:(al==='right'?w-8:w/2),h/2); tex.needsUpdate=true; }
+function addSlider(label,min,max,val,action,fmt=v=>v.toFixed(1)){ const y=rowY();
+  pLabel(label,-PANEL_W/2+0.05,y+0.045,PANEL_W*0.78,0.07,'left','#cfe0f5',42);
+  const vl=pLabel('',PANEL_W/2-0.05,y+0.045,PANEL_W*0.30,0.07,'right','#7fd0ff',42);
+  const tw=PANEL_W-0.16;
+  const tr=new THREE.Mesh(new THREE.PlaneGeometry(tw,0.02),new THREE.MeshBasicMaterial({color:0x274063})); tr.position.set(0,y,0.013); panel.add(tr);
+  const hd=new THREE.Mesh(new THREE.PlaneGeometry(0.045,0.07),new THREE.MeshBasicMaterial({color:0x4a90ff})); hd.position.set(0,y,0.02); panel.add(hd);
+  const o={type:'slider',track:tr,handle:hd,min,max,value:val,action,fmt,w:tw};
+  o.setVal=v=>{ o.value=THREE.MathUtils.clamp(v,min,max); hd.position.x=-tw/2+((o.value-min)/(max-min))*tw; pDraw(vl,fmt(o.value),'right','#7fd0ff',42); };
+  o.setVal(val); interactables.push(o); return o; }
+function addBtn(label,action,val,color,wf,xf,y){ const bw=(PANEL_W-0.16)*wf;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(bw,0.085),new THREE.MeshBasicMaterial({color})); m.position.set(xf,y,0.013); panel.add(m);
+  pLabel(label,xf,y,bw*0.95,0.06,'center','#fff',40); interactables.push({type:'button',mesh:m,action,value:val}); }
+const SLIDERS=[['Speed Empty (km/h)',5,80,55,'set_speed_empty',v=>v.toFixed(0)],['Speed Loaded (km/h)',3,60,35,'set_speed_loaded',v=>v.toFixed(0)],
+ ['Sim Speed',0.1,6,3,'set_sim_speed',v=>v.toFixed(1)],['Comm Radius (m)',20,600,250,'set_comm_radius',v=>v.toFixed(0)],
+ ['Reposition (s)',10,300,60,'set_reposition_interval',v=>v.toFixed(0)],['Tower Speed (m/s)',0.5,15,3.5,'set_tower_speed',v=>v.toFixed(1)],
+ ['MPC Interval (s)',0.05,1,0.1,'set_mpc_interval',v=>v.toFixed(2)],['Global Opt (s)',5,120,30,'set_global_opt_interval',v=>v.toFixed(0)],
+ ['Idle Power (W)',0.5,20,3,'set_idle_power',v=>v.toFixed(1)],['Move Power (W)',1,30,4,'set_move_power',v=>v.toFixed(1)]];
+const PANEL_H=0.18+SLIDERS.length*ROW+4*ROW+0.14;
+panel.add(new THREE.Mesh(new THREE.PlaneGeometry(PANEL_W,PANEL_H),new THREE.MeshBasicMaterial({color:0x0d1c30,transparent:true,opacity:.95})));
+panelTop=PANEL_H/2-0.12; pLabel('⛏ SIM CONTROLS',0,panelTop+0.04,PANEL_W*0.9,0.08,'center','#7fb4ff',56); panelTop-=0.04;
+for(const s of SLIDERS) addSlider(...s); panelTop-=0.02;
+let by=rowY(); addBtn('+ Truck','add_truck',1,0x2f7d4f,0.48,-PANEL_W/4,by); addBtn('- Truck','remove_truck',1,0x7d3a3a,0.48,PANEL_W/4,by);
+by=rowY(); addBtn('+ Tower','add_tower',1,0x2f7d4f,0.48,-PANEL_W/4,by); addBtn('- Tower','remove_tower',1,0x7d3a3a,0.48,PANEL_W/4,by);
+by=rowY(); addBtn('Reset Tower Batteries','reset_batteries',1,0x3a6ea5,1,0,by);
+by=rowY(); addBtn('Pause / Resume','toggle_pause',1,0x6a5a2a,1,0,by);
+
+// chart panel
+const chartGroup=new THREE.Group(); chartGroup.position.set(-panelX,TABLE_H+0.55,0.2); chartGroup.rotation.y=Math.PI/3.2; scene.add(chartGroup);
+chartGroup.add(new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.0),new THREE.MeshBasicMaterial({color:0x0d1c30,transparent:true,opacity:.95})));
+const chartSpr=makeLabel(1024,640); chartSpr.position.set(0,0,0.01); chartSpr.scale.set(1.42,0.9,1); chartGroup.add(chartSpr);
+
+// ── entity dashboards (DOM) ───────────────────────────────────────
+function openTruck(id){ selectedTruck=id; selectedTower=null; $('towerPanel').classList.remove('show'); $('truckPanel').classList.add('show'); }
+function openTower(id){ selectedTower=id; selectedTruck=null; $('truckPanel').classList.remove('show'); $('towerPanel').classList.add('show'); }
+function closePanel(w){ if(w==='truck'){ selectedTruck=null; $('truckPanel').classList.remove('show'); } else { selectedTower=null; $('towerPanel').classList.remove('show'); } }
+let tkHeld=false,twHeld=false,twSpeedHeld=false;
+function updateTruckPanel(d){ $('tkTitle').textContent='Truck '+d.id; $('tkSpeed').textContent=d.speed_kmh.toFixed(1)+' km/h'; $('tkState').textContent=d.op_state||d.state||'–'; const _pt=$('tkPayload'); if(_pt) _pt.textContent=(d.payload_tonnes!=null?d.payload_tonnes.toFixed(1)+' t':'–'); $('tkLoad').textContent=d.loaded?'LOADED':'empty'; $('tkMass').textContent=(d.mass_kg!=null?d.mass_kg.toLocaleString()+' kg':'–'); $('tkTower').textContent=(d.connected_tower!=null)?('Tower '+d.connected_tower):'— none —'; $('tkOv').textContent=(d.override!=null)?(d.override+' km/h'):'auto';
+  if(!tkHeld){ const v=(d.override!=null)?d.override:Math.min(80,Math.round(d.speed_kmh)); $('tkSpeedSlider').value=v; $('tkSetVal').textContent=v; } }
+function updateTowerPanel(d){ $('twTitle').textContent='Tower '+d.id; $('twBatt').textContent=d.battery_pct.toFixed(1)+' %'; $('twStatus').textContent=(d.active===false)?'OFF':(d.is_moving?'moving':'idle'); $('twConn').textContent=d.trucks_in_range; $('twDir').textContent=(d.heading_deg||0).toFixed(0)+'°'; $('twArrow').style.transform='rotate('+(90-(d.heading_deg||0))+'deg)'; $('twTarget').textContent=d.target_node||'–';
+  if(!twHeld){ $('twCommSlider').value=Math.round(d.comm_radius_m||250); $('twCommVal').textContent=Math.round(d.comm_radius_m||250); }
+  if(!twSpeedHeld&&d.speed_ms!=null){ $('twSpeedSlider').value=d.speed_ms; $('twSpeedVal').textContent=d.speed_ms.toFixed(1); }
+  // NEW: list every truck inside this tower's comm radius, nearest first
+  const box=$('twTruckList');
+  if(box){
+    const list=(d.active===false)?[]:(d.connected_trucks||[]);
+    if(!list.length){ box.innerHTML='<div class="ep-empty">'+((d.active===false)?'tower is OFF':'no trucks in range')+'</div>'; }
+    else { const r=d.comm_radius_m||0;
+      box.innerHTML=list.map((t,i)=>{ const near=(i===0)?' near':''; const pctIn=r?Math.max(0,100-(t.dist_m/r*100)):0;
+        return '<div class="ep-row'+near+'"><span>Truck '+t.id+'</span><b>'+t.dist_m.toFixed(0)+' m ('+pctIn.toFixed(0)+'%)</b></div>'; }).join(''); }
+  }
+  const pb=$('twPower'); pb.textContent=(d.active===false)?'Turn ON':'Turn OFF'; pb.classList.toggle('off',d.active!==false); }
+document.querySelectorAll('.ep-x').forEach(b=>b.onclick=()=>closePanel(b.dataset.close));
+$('tkSpeedSlider').addEventListener('pointerdown',()=>tkHeld=true);
+$('twCommSlider').addEventListener('pointerdown',()=>twHeld=true);
+$('twSpeedSlider').addEventListener('pointerdown',()=>twSpeedHeld=true);
+addEventListener('pointerup',()=>{ tkHeld=false; twHeld=false; twSpeedHeld=false; mouseDown=false; dragging=null; });
+$('tkSpeedSlider').addEventListener('input',e=>{ $('tkSetVal').textContent=e.target.value; if(selectedTruck!=null) sendRaw({action:'set_truck_speed',id:selectedTruck,value:+e.target.value}); });
+$('tkStop').onclick=()=>{ if(selectedTruck!=null){ sendRaw({action:'set_truck_speed',id:selectedTruck,value:0}); $('tkSpeedSlider').value=0; $('tkSetVal').textContent='0'; } };
+$('tkAuto').onclick=()=>{ if(selectedTruck!=null) sendRaw({action:'clear_truck_speed',id:selectedTruck}); };
+$('twCommSlider').addEventListener('input',e=>{ $('twCommVal').textContent=e.target.value; if(selectedTower!=null) sendRaw({action:'set_tower_comm',id:selectedTower,value:+e.target.value}); });
+$('twSpeedSlider').addEventListener('input',e=>{ $('twSpeedVal').textContent=(+e.target.value).toFixed(1); if(selectedTower!=null) sendRaw({action:'set_tower_speed_one',id:selectedTower,value:+e.target.value}); });
+$('twPower').onclick=()=>{ if(selectedTower==null) return; const turningOn=$('twPower').textContent.includes('ON'); sendRaw({action:'set_tower_active',id:selectedTower,value:turningOn}); };
+$('twReset').onclick=()=>{ if(selectedTower!=null) sendRaw({action:'reset_tower_battery',id:selectedTower}); };
+
+// ── pointer: orbit + 3D panel sliders + entity clicks ─────────────
+const raycaster=new THREE.Raycaster(), mouseNDC=new THREE.Vector2(), tmpMat=new THREE.Matrix4();
+function ndc(e){ mouseNDC.x=(e.clientX/innerWidth)*2-1; mouseNDC.y=-(e.clientY/innerHeight)*2+1; }
+function rayMouse(){ raycaster.setFromCamera(mouseNDC,camera); }
+function panelHit(press){ const tg=[]; interactables.forEach(o=>{ if(o.type==='slider'){tg.push(o.track,o.handle);} else tg.push(o.mesh); });
+  const h=raycaster.intersectObjects(tg,false); if(!h.length) return false; const o=interactables.find(x=>x.track===h[0].object||x.handle===h[0].object||x.mesh===h[0].object); if(!o) return false;
+  if(o.type==='button'&&press){ if(o.action==='toggle_pause'){ const ss=interactables.find(x=>x.action==='set_sim_speed'); if(ss&&ss.value>0.001){ prevSimSpeed=ss.value; ss.setVal(0); sendCommand('set_sim_speed',0);} else if(ss){ ss.setVal(prevSimSpeed||3); sendCommand('set_sim_speed',prevSimSpeed||3);} } else sendCommand(o.action,o.value);
+    o.mesh.material.color.offsetHSL(0,0,.25); setTimeout(()=>o.mesh.material.color.offsetHSL(0,0,-.25),130); }
+  else if(o.type==='slider'){ dragging=o; sliderTo(o,h[0].point); } return true; }
+function sliderTo(o,wp){ const lp=panel.worldToLocal(wp.clone()); const t=THREE.MathUtils.clamp((lp.x+o.w/2)/o.w,0,1); const v=o.min+t*(o.max-o.min); o.setVal(v); const n=performance.now(); if(n-lastSend>55){ sendCommand(o.action,v); lastSend=n; } }
+function pickEntity(){ try{ const list=[]; trucks.forEach(m=>list.push(m)); towers.forEach(m=>list.push(m)); if(!list.length) return;
+  const h=raycaster.intersectObjects(list,true); if(!h.length) return; let o=h[0].object; while(o&&(!o.userData||o.userData.entType===undefined)) o=o.parent;
+  if(o&&o.userData){ console.log('clicked',o.userData.entType,o.userData.entId); if(o.userData.entType==='truck') openTruck(o.userData.entId); else if(o.userData.entType==='tower') openTower(o.userData.entId); } }catch(err){ console.warn('pick',err); } }
+
+renderer.domElement.addEventListener('pointerdown',e=>{ mouseDown=true; downX=e.clientX; downY=e.clientY; moved=false; ndc(e); rayMouse(); panelHit(true); });
+renderer.domElement.addEventListener('pointermove',e=>{ if(mouseDown){ if(Math.hypot(e.clientX-downX,e.clientY-downY)>6) moved=true; ndc(e); if(dragging){ rayMouse(); const hh=raycaster.intersectObject(dragging.track,false); if(hh.length) sliderTo(dragging,hh[0].point); } } });
+renderer.domElement.addEventListener('pointerup',e=>{ const click=!moved&&!dragging; mouseDown=false; dragging=null; if(click){ ndc(e); rayMouse(); pickEntity(); } });
+renderer.domElement.addEventListener('click',e=>{ if(moved||dragging) return; ndc(e); rayMouse(); pickEntity(); });
+
+// VR controllers (point + trigger)
+const controllers=[];
+for(let i=0;i<2;i++){ const c=renderer.xr.getController(i); c.addEventListener('selectstart',()=>{ if(!panelOpen) return; tmpMat.identity().extractRotation(c.matrixWorld); raycaster.ray.origin.setFromMatrixPosition(c.matrixWorld); raycaster.ray.direction.set(0,0,-1).applyMatrix4(tmpMat); if(!panelHit(true)) pickEntity(); });
+  c.addEventListener('selectend',()=>{ dragging=null; }); scene.add(c); controllers.push(c);
+  const ray=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineBasicMaterial({color:0x6fa8ff})); ray.scale.z=3; c.add(ray); }
+
+addEventListener('keydown',e=>{ const k=e.key.toLowerCase();
+  if(k==='p'){ panelOpen=!panelOpen; panel.visible=panelOpen; }
+  if(k==='c'){ chartsOpen=!chartsOpen; chartGroup.visible=chartsOpen; }
+  if(k==='l'){ linksOn=!linksOn; }
+  if(k==='k'){ ghostsOn=!ghostsOn; } });
+function onResize(){ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); }
+addEventListener('resize',onResize);
+
+// ── render loop ───────────────────────────────────────────────────
+let chartTick=0;
+renderer.setAnimationLoop(()=>{
+  const now=performance.now(); const dt=Math.min(0.1,(now-lastNow)/1000); lastNow=now;
+  if(buffer.length&&MAP){ const [a,b,f]=bracket(dt); updateTrucks(a,b,f,dt); updateTowers(a,b,f); updateGhosts(a,b,f); updateLinks(); refreshSelected(b); refreshHUD(b); }
+  // selection ring follows the clicked entity
+  let sel=null;
+  if(selectedTruck!=null&&trucks.has(selectedTruck)) sel=trucks.get(selectedTruck);
+  else if(selectedTower!=null&&towers.has(selectedTower)) sel=towers.get(selectedTower);
+  if(sel){ selRing.position.copy(sel.position); selRing.position.y+=0.01; selRing.rotation.z+=0.05; selRing.visible=true; } else selRing.visible=false;
+  if((chartTick++%6)===0) drawCharts();
+  // diagnostics: tells us where a freeze is
+  const dg=$('diag'); if(dg){ const stale=performance.now()-lastRx>3000;
+    if(framesRcvd===0) dg.innerHTML='<span style="color:#ff6b6b">NO TELEMETRY — is spatial_server.py running?</span>';
+    else if(stale) dg.innerHTML='<span style="color:#ff6b6b">telemetry STOPPED ('+framesRcvd+' rx) — check server console for snapshot error</span>';
+    else dg.textContent=`rx:${framesRcvd}  buf:${buffer.length}  trucks:${trucks.size}  simT:${lastSimT.toFixed(1)}s  ${simAdvancing?'(sim advancing ✓)':'(sim NOT advancing — speed 0 / paused?)'}`;
+  }
+  if(!renderer.xr.isPresenting) controls.update();
+  renderer.render(scene,camera);
+});
+connect();
+</script>
+</body>
+</html>

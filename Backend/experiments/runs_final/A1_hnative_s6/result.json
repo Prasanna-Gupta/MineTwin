@@ -1,0 +1,159 @@
+{
+ "arm": "A1",
+ "seed": 6,
+ "horizon": "native",
+ "duration_s": 1800.0,
+ "coverage_pct": 44.06900654372397,
+ "outage_truck_s": 4701.0,
+ "unplanned_depletions": 3,
+ "planned_swaps": 0,
+ "p2_fires": 9,
+ "max_gap_s": 259.0,
+ "mean_gap_s": 92.17647058823529,
+ "n_gaps": 51,
+ "tower_travel_km": 11.39418155877815,
+ "events": [
+  {
+   "t": 491.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 23.43,
+   "risk": 0.5139,
+   "tte_mean": 297.4,
+   "tte_std": 73.3,
+   "served": [
+    1
+   ]
+  },
+  {
+   "t": 611.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 14.32,
+   "risk": 0.9959,
+   "tte_mean": 181.8,
+   "tte_std": 44.8,
+   "served": []
+  },
+  {
+   "t": 731.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 4.02,
+   "risk": 1.0,
+   "tte_mean": 51.0,
+   "tte_std": 12.6,
+   "served": [
+    2
+   ]
+  },
+  {
+   "t": 774.1,
+   "type": "unplanned_depletion",
+   "tower": "1",
+   "during_handover": false
+  },
+  {
+   "t": 894.1,
+   "type": "swap_done",
+   "tower": "1",
+   "reason": "depleted"
+  },
+  {
+   "t": 984.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 23.51,
+   "risk": 0.5084,
+   "tte_mean": 298.5,
+   "tte_std": 73.5,
+   "served": [
+    4,
+    3,
+    5
+   ]
+  },
+  {
+   "t": 1104.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 11.93,
+   "risk": 1.0,
+   "tte_mean": 151.4,
+   "tte_std": 37.3,
+   "served": [
+    5,
+    2
+   ]
+  },
+  {
+   "t": 1224.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 3.34,
+   "risk": 1.0,
+   "tte_mean": 42.4,
+   "tte_std": 10.4,
+   "served": [
+    3,
+    5
+   ]
+  },
+  {
+   "t": 1253.1,
+   "type": "unplanned_depletion",
+   "tower": "0",
+   "during_handover": false
+  },
+  {
+   "t": 1373.1,
+   "type": "swap_done",
+   "tower": "0",
+   "reason": "depleted"
+  },
+  {
+   "t": 1452.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 23.62,
+   "risk": 0.5008,
+   "tte_mean": 299.9,
+   "tte_std": 73.9,
+   "served": [
+    4
+   ]
+  },
+  {
+   "t": 1572.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 11.33,
+   "risk": 1.0,
+   "tte_mean": 143.8,
+   "tte_std": 35.4,
+   "served": [
+    5,
+    3
+   ]
+  },
+  {
+   "t": 1692.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 4.73,
+   "risk": 1.0,
+   "tte_mean": 60.0,
+   "tte_std": 14.8,
+   "served": [
+    3,
+    5
+   ]
+  },
+  {
+   "t": 1764.1,
+   "type": "unplanned_depletion",
+   "tower": "2",
+   "during_handover": false
+  }
+ ]
+}

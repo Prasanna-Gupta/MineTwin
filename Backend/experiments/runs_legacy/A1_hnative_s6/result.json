@@ -1,0 +1,468 @@
+{
+ "arm": "A1",
+ "seed": 6,
+ "horizon": "native",
+ "duration_s": 1800.0,
+ "coverage_pct": 44.06900654372397,
+ "outage_truck_s": 4701.0,
+ "unplanned_depletions": 3,
+ "planned_swaps": 0,
+ "p2_fires": 36,
+ "max_gap_s": 259.0,
+ "mean_gap_s": 92.17647058823529,
+ "n_gaps": 51,
+ "tower_travel_km": 11.39418155877815,
+ "events": [
+  {
+   "t": 3.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 62.54,
+   "risk": 0.2062,
+   "tte_mean": 633.0,
+   "tte_std": 406.2,
+   "served": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "t": 56.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 64.62,
+   "risk": 0.2888,
+   "tte_mean": 526.3,
+   "tte_std": 406.2,
+   "served": []
+  },
+  {
+   "t": 69.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 85.47,
+   "risk": 0.5361,
+   "tte_mean": 114.0,
+   "tte_std": 2053.8,
+   "served": [
+    2,
+    1
+   ]
+  },
+  {
+   "t": 123.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 52.69,
+   "risk": 0.4777,
+   "tte_mean": 322.8,
+   "tte_std": 406.2,
+   "served": [
+    4
+   ]
+  },
+  {
+   "t": 179.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 55.33,
+   "risk": 0.1889,
+   "tte_mean": 658.2,
+   "tte_std": 406.2,
+   "served": [
+    5,
+    3
+   ]
+  },
+  {
+   "t": 243.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 48.23,
+   "risk": 0.1652,
+   "tte_mean": 695.4,
+   "tte_std": 406.2,
+   "served": [
+    4,
+    1
+   ]
+  },
+  {
+   "t": 348.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 48.07,
+   "risk": 0.241,
+   "tte_mean": 585.6,
+   "tte_std": 406.2,
+   "served": [
+    3
+   ]
+  },
+  {
+   "t": 363.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 35.4,
+   "risk": 0.1476,
+   "tte_mean": 540.9,
+   "tte_std": 230.1,
+   "served": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": 369.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 80.84,
+   "risk": 0.6296,
+   "tte_mean": -379.4,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 468.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 44.24,
+   "risk": 0.3173,
+   "tte_mean": 493.1,
+   "tte_std": 406.2,
+   "served": [
+    5,
+    3
+   ]
+  },
+  {
+   "t": 483.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 24.53,
+   "risk": 0.5272,
+   "tte_mean": 286.2,
+   "tte_std": 201.7,
+   "served": []
+  },
+  {
+   "t": 533.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 68.39,
+   "risk": 0.2372,
+   "tte_mean": 590.6,
+   "tte_std": 406.2,
+   "served": [
+    1
+   ]
+  },
+  {
+   "t": 588.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 36.13,
+   "risk": 0.6233,
+   "tte_mean": 172.3,
+   "tte_std": 406.2,
+   "served": [
+    5
+   ]
+  },
+  {
+   "t": 603.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 15.11,
+   "risk": 0.7056,
+   "tte_mean": 190.9,
+   "tte_std": 201.7,
+   "served": [
+    1
+   ]
+  },
+  {
+   "t": 653.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 63.72,
+   "risk": 0.2578,
+   "tte_mean": 1635.4,
+   "tte_std": 2053.8,
+   "served": [
+    4
+   ]
+  },
+  {
+   "t": 708.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 34.95,
+   "risk": 0.1926,
+   "tte_mean": 2083.5,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 723.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 4.3,
+   "risk": 0.9261,
+   "tte_mean": -2672.5,
+   "tte_std": 2053.8,
+   "served": [
+    2
+   ]
+  },
+  {
+   "t": 773.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 55.51,
+   "risk": 0.3137,
+   "tte_mean": 497.1,
+   "tte_std": 406.2,
+   "served": [
+    2
+   ]
+  },
+  {
+   "t": 774.1,
+   "type": "unplanned_depletion",
+   "tower": "1",
+   "during_handover": false
+  },
+  {
+   "t": 828.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 33.89,
+   "risk": 0.2137,
+   "tte_mean": 1929.8,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 894.1,
+   "type": "swap_done",
+   "tower": "1",
+   "reason": "depleted"
+  },
+  {
+   "t": 922.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 47.64,
+   "risk": 0.249,
+   "tte_mean": 575.2,
+   "tte_std": 406.2,
+   "served": [
+    5
+   ]
+  },
+  {
+   "t": 948.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 28.48,
+   "risk": 0.1181,
+   "tte_mean": 572.6,
+   "tte_std": 230.1,
+   "served": [
+    4,
+    3,
+    5
+   ]
+  },
+  {
+   "t": 1012.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 98.5,
+   "risk": 0.5214,
+   "tte_mean": 189.6,
+   "tte_std": 2053.8,
+   "served": [
+    1
+   ]
+  },
+  {
+   "t": 1042.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 37.13,
+   "risk": 0.709,
+   "tte_mean": -830.7,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 1068.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 16.04,
+   "risk": 0.7033,
+   "tte_mean": 192.3,
+   "tte_std": 201.7,
+   "served": [
+    2
+   ]
+  },
+  {
+   "t": 1132.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 92.82,
+   "risk": 0.5568,
+   "tte_mean": 6.6,
+   "tte_std": 2053.8,
+   "served": [
+    2
+   ]
+  },
+  {
+   "t": 1162.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 29.87,
+   "risk": 0.3051,
+   "tte_mean": 1346.9,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 1188.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 6.23,
+   "risk": 0.9652,
+   "tte_mean": -437.1,
+   "tte_std": 406.2,
+   "served": [
+    3
+   ]
+  },
+  {
+   "t": 1253.1,
+   "type": "unplanned_depletion",
+   "tower": "0",
+   "during_handover": false
+  },
+  {
+   "t": 1255.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 86.64,
+   "risk": 0.5948,
+   "tte_mean": -192.5,
+   "tte_std": 2053.8,
+   "served": [
+    3,
+    1
+   ]
+  },
+  {
+   "t": 1282.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 29.11,
+   "risk": 0.3242,
+   "tte_mean": 1236.7,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 1373.1,
+   "type": "swap_done",
+   "tower": "0",
+   "reason": "depleted"
+  },
+  {
+   "t": 1375.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 80.1,
+   "risk": 0.3875,
+   "tte_mean": 887.2,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 1411.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 98.16,
+   "risk": 0.5236,
+   "tte_mean": 178.7,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 1436.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 23.86,
+   "risk": 0.466,
+   "tte_mean": 475.4,
+   "tte_std": 2053.8,
+   "served": []
+  },
+  {
+   "t": 1516.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 72.21,
+   "risk": 0.1906,
+   "tte_mean": 655.7,
+   "tte_std": 406.2,
+   "served": [
+    4
+   ]
+  },
+  {
+   "t": 1556.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 12.91,
+   "risk": 0.7796,
+   "tte_mean": 144.5,
+   "tte_std": 201.7,
+   "served": [
+    5
+   ]
+  },
+  {
+   "t": 1676.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 5.01,
+   "risk": 0.9225,
+   "tte_mean": -2621.1,
+   "tte_std": 2053.8,
+   "served": [
+    3,
+    5
+   ]
+  },
+  {
+   "t": 1764.1,
+   "type": "unplanned_depletion",
+   "tower": "2",
+   "during_handover": false
+  },
+  {
+   "t": 1775.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 87.6,
+   "risk": 0.5889,
+   "tte_mean": -161.6,
+   "tte_std": 2053.8,
+   "served": [
+    1
+   ]
+  }
+ ]
+}

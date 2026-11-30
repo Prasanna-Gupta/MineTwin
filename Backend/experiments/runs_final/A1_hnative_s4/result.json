@@ -1,0 +1,146 @@
+{
+ "arm": "A1",
+ "seed": 4,
+ "horizon": "native",
+ "duration_s": 1800.0,
+ "coverage_pct": 43.5930993456276,
+ "outage_truck_s": 4741.0,
+ "unplanned_depletions": 1,
+ "planned_swaps": 0,
+ "p2_fires": 10,
+ "max_gap_s": 395.0,
+ "mean_gap_s": 110.25581395348837,
+ "n_gaps": 43,
+ "tower_travel_km": 9.284176714864445,
+ "events": [
+  {
+   "t": 1272.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 23.63,
+   "risk": 0.5001,
+   "tte_mean": 300.0,
+   "tte_std": 73.9,
+   "served": [
+    3,
+    5
+   ]
+  },
+  {
+   "t": 1392.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 13.4,
+   "risk": 0.999,
+   "tte_mean": 170.1,
+   "tte_std": 41.9,
+   "served": []
+  },
+  {
+   "t": 1396.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 23.5,
+   "risk": 0.5091,
+   "tte_mean": 298.3,
+   "tte_std": 73.5,
+   "served": [
+    1,
+    4
+   ]
+  },
+  {
+   "t": 1499.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 23.63,
+   "risk": 0.5001,
+   "tte_mean": 300.0,
+   "tte_std": 73.9,
+   "served": [
+    2,
+    5
+   ]
+  },
+  {
+   "t": 1512.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 3.52,
+   "risk": 1.0,
+   "tte_mean": 44.7,
+   "tte_std": 11.0,
+   "served": [
+    2,
+    5
+   ]
+  },
+  {
+   "t": 1516.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 16.36,
+   "risk": 0.9644,
+   "tte_mean": 207.7,
+   "tte_std": 51.2,
+   "served": [
+    5,
+    2
+   ]
+  },
+  {
+   "t": 1526.1,
+   "type": "unplanned_depletion",
+   "tower": "0",
+   "during_handover": false
+  },
+  {
+   "t": 1619.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 16.51,
+   "risk": 0.96,
+   "tte_mean": 209.6,
+   "tte_std": 51.6,
+   "served": []
+  },
+  {
+   "t": 1636.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 9.7,
+   "risk": 1.0,
+   "tte_mean": 123.1,
+   "tte_std": 30.3,
+   "served": []
+  },
+  {
+   "t": 1646.1,
+   "type": "swap_done",
+   "tower": "0",
+   "reason": "depleted"
+  },
+  {
+   "t": 1739.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 15.76,
+   "risk": 0.9787,
+   "tte_mean": 200.1,
+   "tte_std": 49.3,
+   "served": []
+  },
+  {
+   "t": 1756.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 6.54,
+   "risk": 1.0,
+   "tte_mean": 83.0,
+   "tte_std": 20.5,
+   "served": [
+    5
+   ]
+  }
+ ]
+}

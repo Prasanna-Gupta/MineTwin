@@ -1,0 +1,146 @@
+{
+ "arm": "A2_P2",
+ "seed": 7,
+ "horizon": "native",
+ "duration_s": 1800.0,
+ "coverage_pct": 39.38132064247472,
+ "outage_truck_s": 5095.0,
+ "unplanned_depletions": 0,
+ "planned_swaps": 5,
+ "p2_fires": 5,
+ "max_gap_s": 444.0,
+ "mean_gap_s": 124.26829268292683,
+ "n_gaps": 41,
+ "tower_travel_km": 9.19928547206037,
+ "events": [
+  {
+   "t": 575.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 34.53,
+   "risk": 0.1,
+   "tte_mean": 438.4,
+   "tte_std": 108.0,
+   "served": []
+  },
+  {
+   "t": 575.0,
+   "type": "planned_swap_start",
+   "tower": "1",
+   "pct": 34.5,
+   "handover_s": 0.0
+  },
+  {
+   "t": 626.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 34.35,
+   "risk": 0.1026,
+   "tte_mean": 436.1,
+   "tte_std": 107.4,
+   "served": [
+    2,
+    5,
+    1,
+    4
+   ]
+  },
+  {
+   "t": 695.0,
+   "type": "swap_done",
+   "tower": "1",
+   "reason": "P2"
+  },
+  {
+   "t": 723.4,
+   "type": "planned_swap_start",
+   "tower": "0",
+   "pct": 19.4,
+   "handover_s": 97.4
+  },
+  {
+   "t": 734.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 34.5,
+   "risk": 0.1005,
+   "tte_mean": 438.0,
+   "tte_std": 107.9,
+   "served": [
+    2,
+    4
+   ]
+  },
+  {
+   "t": 794.1,
+   "type": "planned_swap_start",
+   "tower": "2",
+   "pct": 26.7,
+   "handover_s": 60.1
+  },
+  {
+   "t": 843.4,
+   "type": "swap_done",
+   "tower": "0",
+   "reason": "P2"
+  },
+  {
+   "t": 914.1,
+   "type": "swap_done",
+   "tower": "2",
+   "reason": "P2"
+  },
+  {
+   "t": 1532.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 34.43,
+   "risk": 0.1015,
+   "tte_mean": 437.1,
+   "tte_std": 107.7,
+   "served": [
+    5,
+    4,
+    2
+   ]
+  },
+  {
+   "t": 1532.0,
+   "type": "planned_swap_start",
+   "tower": "1",
+   "pct": 34.4,
+   "handover_s": 0.0
+  },
+  {
+   "t": 1652.0,
+   "type": "swap_done",
+   "tower": "1",
+   "reason": "P2"
+  },
+  {
+   "t": 1670.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 34.51,
+   "risk": 0.1003,
+   "tte_mean": 438.1,
+   "tte_std": 107.9,
+   "served": [
+    5
+   ]
+  },
+  {
+   "t": 1670.0,
+   "type": "planned_swap_start",
+   "tower": "0",
+   "pct": 34.5,
+   "handover_s": 0.0
+  },
+  {
+   "t": 1790.0,
+   "type": "swap_done",
+   "tower": "0",
+   "reason": "P2"
+  }
+ ]
+}

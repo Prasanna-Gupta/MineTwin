@@ -1,0 +1,9 @@
+{
+ "scored_decisions": 303,
+ "true": 40,
+ "false": 263,
+ "false_action_rate": 0.8679867986798679,
+ "depletions": 17,
+ "depletions_with_prior_warning": 17,
+ "median_warning_lead_s": 84.09999999999991
+}

@@ -1,0 +1,21 @@
+{
+ "seed": 3,
+ "tower": "1",
+ "t_fire": 399.0,
+ "t_dep": 706.1,
+ "lead_s": 307.1,
+ "fire": {
+  "t": 399.0,
+  "type": "p2_fire",
+  "tower": "1",
+  "pct": 23.49,
+  "risk": 0.5098,
+  "tte_mean": 298.2,
+  "tte_std": 73.5,
+  "served": [
+   1,
+   2,
+   4
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+C:\Users\DAIICT B\Downloads\202301084_Ayush_Patel\Integration_Simulation_Gemini\Simulation\experiments\capture_ops.py:41: DeprecationWarning: connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket = connect(..., legacy=True) to connect directly
+  self.ws.send(json.dumps({"id": my, "method": method, "params": params}))
+[capture] wrote C:/Users/DAIICT B/Downloads/202301084_Ayush_Patel/Integration_Simulation_Gemini/Simulation/experiments/figures_final2\fig5_A2_intervention.png
+C:\Users\DAIICT B\Downloads\202301084_Ayush_Patel\Integration_Simulation_Gemini\Simulation\experiments\capture_ops.py:41: DeprecationWarning: connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket = connect(..., legacy=True) to connect directly
+  self.ws.send(json.dumps({"id": my, "method": method, "params": params}))
+[capture] wrote C:/Users/DAIICT B/Downloads/202301084_Ayush_Patel/Integration_Simulation_Gemini/Simulation/experiments/figures_final2\fig6_A1_counterfactual.png
+C:\Users\DAIICT B\Downloads\202301084_Ayush_Patel\Integration_Simulation_Gemini\Simulation\experiments\capture_ops.py:41: DeprecationWarning: connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket = connect(..., legacy=True) to connect directly
+  self.ws.send(json.dumps({"id": my, "method": method, "params": params}))
+[capture] wrote C:/Users/DAIICT B/Downloads/202301084_Ayush_Patel/Integration_Simulation_Gemini/Simulation/experiments/figures_final2\fig5b_A2_at_depletion.png
+C:\Users\DAIICT B\Downloads\202301084_Ayush_Patel\Integration_Simulation_Gemini\Simulation\experiments\capture_ops.py:41: DeprecationWarning: connect() must be used as a context manager: with connect(...) as websocket: ...; alternatively, use websocket = connect(..., legacy=True) to connect directly
+  self.ws.send(json.dumps({"id": my, "method": method, "params": params}))
+[capture] wrote C:/Users/DAIICT B/Downloads/202301084_Ayush_Patel/Integration_Simulation_Gemini/Simulation/experiments/figures_final2\fig6b_A1_at_depletion.png
+case: {"seed": 3, "tower": "1", "t_fire": 399.0, "t_dep": 706.1, "lead_s": 307.1, "fire": {"t": 399.0, "type": "p2_fire", "tower": "1", "pct": 23.49, "risk": 0.5098, "tte_mean": 298.2, "tte_std": 73.5, "served": [1, 2, 4]}}
+[capture] server advanced to t=714.1s
+[capture] server advanced to t=714.1s

@@ -1,0 +1,25 @@
+{
+  "NUM_TOWERS": 3,
+  "SPEED_TOWER": 3.5,
+  "SIM_STEP": 1.0,
+  "TIME_MULTIPLIER": 1.0,
+
+  "MOVE_POWER": 4.0,
+  "IDLE_POWER": 3.0,
+
+  "BATTERY_VOLTAGE_MAX": 26.5,
+  "BATTERY_VOLTAGE_MIN": 22.0,
+  "BATTERY_AH": 150.0,
+  "BATTERY_SCALE_FACTOR": 10.0,
+
+  "P0": 5.0,
+  "PMAX": 250.0,
+  "D0": 80.0,
+  "PATH_LOSS": 2.5,
+  "COMM_RADIUS_OVERRIDE": null,
+
+  "REPOSITION_INTERVAL": 60.0,
+  "KMEDIAN_MAX_ITER": 30,
+
+  "TOWER_HUB_GOALS": ["main_hub", "e_hub", "sw_hub", "fw_hub", "n_hub", "s_hub"]
+}

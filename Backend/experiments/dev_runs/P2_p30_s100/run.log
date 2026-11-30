@@ -1,0 +1,149 @@
+pygame-ce 2.5.7 (SDL 2.32.10, Python 3.14.3)
+[sim_core] settings_3d.json not found — using built-in defaults.
+[sim_core] waypoint smoothing skipped: smooth_waypoints_map() got an unexpected keyword argument 'lam'
+GraphAdapter: Loaded 3192 logical routes from Map/map_cache.pkl.
+GraphAdapter: Loaded 131 physical segments from Map/waypoints.pkl.
+GraphAdapter: Computing precise distances for 3025 pairs...
+GraphAdapter: Matrix calculation complete.
+GlobalGreedyPlanner: initialized with static distance matrix.
+[sim_core] ready: 5 trucks, 3 towers
+[RelativeRateModel] r0=0.0856 %/s  bias=+0.087  rel_std=0.246
+[closed_loop] A2_P2 seed=100 t=0s
+[sim_core] car 3 stalled → kicked back into motion
+[sim_core] car 1 stalled → kicked back into motion
+[sim_core] car 5 stalled → kicked back into motion
+Coal consumed at load_zone_26: 1000.0 kg (remaining: 9000.0 kg)
+Coal consumed at load_zone_29: 1000.0 kg (remaining: 9000.0 kg)
+Coal consumed at load_zone_3: 1000.0 kg (remaining: 19000.0 kg)
+Coal consumed at load_zone_15: 1000.0 kg (remaining: 9000.0 kg)
+Coal consumed at load_zone_23: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 4 stalled → kicked back into motion
+Coal dumped at dump_zone_1: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 3 stalled → kicked back into motion
+Coal dumped at dump_zone_24: 1000.0 kg (total: 1000.0 kg)
+Coal dumped at dump_zone_8: 1000.0 kg (total: 1000.0 kg)
+Coal dumped at dump_zone_7: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 3 stalled → kicked back into motion
+Coal consumed at load_zone_22: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 1 stalled → kicked back into motion
+Coal consumed at load_zone_2: 1000.0 kg (remaining: 0.0 kg)
+Coal dumped at dump_zone_23: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 3 stalled → kicked back into motion
+Coal consumed at load_zone_25: 1000.0 kg (remaining: 9000.0 kg)
+[closed_loop] A2_P2 seed=100 t=300s
+Coal consumed at load_zone_24: 1000.0 kg (remaining: 9000.0 kg)
+Coal dumped at dump_zone_22: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 3 stalled → kicked back into motion
+[sim_core] car 3 stalled → kicked back into motion
+Coal dumped at dump_zone_2: 1000.0 kg (total: 1000.0 kg)
+Coal dumped at dump_zone_3: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 3 stalled → kicked back into motion
+Coal consumed at load_zone_11: 1000.0 kg (remaining: 9000.0 kg)
+Coal dumped at dump_zone_6: 1000.0 kg (total: 1000.0 kg)
+Coal consumed at load_zone_7: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 5 stalled → kicked back into motion
+Coal consumed at load_zone_1: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 1 stalled → kicked back into motion
+[sim_core] car 5 stalled → kicked back into motion
+Coal consumed at load_zone_27: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 5 stalled → kicked back into motion
+Coal consumed at load_zone_28: 1000.0 kg (remaining: 9000.0 kg)
+Coal dumped at dump_zone_9: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 3 stalled → kicked back into motion
+Coal dumped at dump_zone_4: 1000.0 kg (total: 1000.0 kg)
+Coal dumped at dump_zone_15: 1000.0 kg (total: 1000.0 kg)
+[closed_loop] A2_P2 seed=100 t=600s
+[sim_core] car 4 stalled → kicked back into motion
+Coal dumped at dump_zone_5: 1000.0 kg (total: 1000.0 kg)
+Coal dumped at dump_zone_18: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 2 stalled → kicked back into motion
+Coal consumed at load_zone_21: 1000.0 kg (remaining: 9000.0 kg)
+Coal consumed at load_zone_18: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 3 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 1 stalled → kicked back into motion
+Coal consumed at load_zone_6: 1000.0 kg (remaining: 9000.0 kg)
+Coal consumed at load_zone_17: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 1 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 5 stalled → kicked back into motion
+[sim_core] car 1 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[closed_loop] A2_P2 seed=100 t=900s
+[sim_core] car 5 stalled → kicked back into motion
+Coal dumped at dump_zone_10: 1000.0 kg (total: 1000.0 kg)
+Coal consumed at load_zone_10: 1000.0 kg (remaining: 9000.0 kg)
+Coal dumped at dump_zone_12: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 5 stalled → kicked back into motion
+[sim_core] car 5 stalled → kicked back into motion
+Coal dumped at dump_zone_11: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 5 stalled → kicked back into motion
+Coal consumed at load_zone_16: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 1 stalled → kicked back into motion
+Coal dumped at dump_zone_19: 1000.0 kg (total: 1000.0 kg)
+Coal consumed at load_zone_20: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 1 stalled → kicked back into motion
+[sim_core] car 3 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 1 stalled → kicked back into motion
+Coal consumed at load_zone_19: 1000.0 kg (remaining: 9000.0 kg)
+Coal dumped at dump_zone_16: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 4 stalled → kicked back into motion
+[closed_loop] A2_P2 seed=100 t=1200s
+Coal dumped at dump_zone_13: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 5 stalled → kicked back into motion
+Coal dumped at dump_zone_14: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 1 stalled → kicked back into motion
+Coal consumed at load_zone_14: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 1 stalled → kicked back into motion
+Coal consumed at load_zone_4: 1000.0 kg (remaining: 9000.0 kg)
+Coal consumed at load_zone_5: 1000.0 kg (remaining: 9000.0 kg)
+Coal dumped at parking_1: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 5 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 3 stalled → kicked back into motion
+[closed_loop] A2_P2 seed=100 t=1500s
+[sim_core] car 5 stalled → kicked back into motion
+Coal consumed at load_zone_9: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+Coal dumped at dump_zone_17: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+Coal consumed at load_zone_13: 1000.0 kg (remaining: 9000.0 kg)
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 3 stalled → kicked back into motion
+Coal dumped at dump_zone_21: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 4 stalled → kicked back into motion
+Coal dumped at dump_zone_20: 1000.0 kg (total: 1000.0 kg)
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+{"arm": "A2_P2", "seed": 100, "horizon": "native", "duration_s": 1800.0, "coverage_pct": 34.50327186198691, "outage_truck_s": 5505.0, "unplanned_depletions": 0, "planned_swaps": 4, "p2_fires": 4, "max_gap_s": 684.0, "mean_gap_s": 148.78378378378378, "n_gaps": 37, "tower_travel_km": 8.922435633661372}

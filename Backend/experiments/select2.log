@@ -1,0 +1,6 @@
+A0_new 8 {'coverage_pct': 37.28, 'unplanned_depletions': 2.38, 'planned_swaps': 0.0, 'outage_truck_s': 5271.62}
+C0 8 {'coverage_pct': 38.27, 'unplanned_depletions': 0.0, 'planned_swaps': 2.88, 'outage_truck_s': 5188.0}
+C1_w200 8 {'coverage_pct': 36.65, 'unplanned_depletions': 0.0, 'planned_swaps': 2.75, 'outage_truck_s': 5324.38}
+C2_w200_p70 8 {'coverage_pct': 36.13, 'unplanned_depletions': 0.0, 'planned_swaps': 2.75, 'outage_truck_s': 5368.38}
+C3_w150 4 {'coverage_pct': 37.2, 'unplanned_depletions': 0.25, 'planned_swaps': 2.5, 'outage_truck_s': 5278.5}
+chosen C0 ['P1_FORECASTER=road', 'P1_EPS=200', 'P1_DCAP=300', 'P2_P=0.5']

@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "{10DF4E9C-4F01-C603-B1D2-9B954DB7462E}",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "MineTwin",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "ModelingToolsEditorMode",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		}
+	]
+}

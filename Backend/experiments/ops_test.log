@@ -1,0 +1,20 @@
+pygame 2.6.1 (SDL 2.28.4, Python 3.12.0)
+Hello from the pygame community. https://www.pygame.org/contribute.html
+[sim_core] settings_3d.json not found — using built-in defaults.
+[sim_core] waypoint smoothing skipped: smooth_waypoints_map() got an unexpected keyword argument 'lam'
+GraphAdapter: Loaded 3192 logical routes from Map/map_cache.pkl.
+GraphAdapter: Loaded 131 physical segments from Map/waypoints.pkl.
+GraphAdapter: Computing precise distances for 3025 pairs...
+GraphAdapter: Matrix calculation complete.
+GlobalGreedyPlanner: initialized with static distance matrix.
+[sim_core] ready: 5 trucks, 3 towers
+[BiasCorrectedBucketedModel] 5 buckets on drain_rate_pct_per_s (edges=[0.0007, 0.0336, 0.0617, 0.0959, 0.1385, 0.4183])
+  counts=[2050, 2050, 2050, 2050, 2051]
+  bias  =[-2984.3, -576.1, -52.5, 277.6, 494.0]  (added back to the point estimate)
+  stds  =[2053.8, 406.2, 201.7, 230.1, 293.7]
+[ops_server] listening on ws://127.0.0.1:8799
+[sim_core] car 1 stalled → kicked back into motion
+[sim_core] car 2 stalled → kicked back into motion
+[sim_core] car 3 stalled → kicked back into motion
+[sim_core] car 4 stalled → kicked back into motion
+[ops_server] FROZEN at t=40.0s  ops={"arm": "A2", "seed": 1, "actuate": true, "horizon": "native", "last_p2": {"t": 30.0, "tower": "2", "trigger": "P2_exclusion (risk=0.127 > p=0.1)", "risk": 0.12727645819760053, "handovers": {}, "served": []}, "uncovered": [2, 4], "covered": 3, "frozen": true}

@@ -1,0 +1,143 @@
+{
+ "arm": "A2",
+ "seed": 3,
+ "horizon": 600.0,
+ "duration_s": 1800.0,
+ "coverage_pct": 40.3807257584771,
+ "outage_truck_s": 5011.0,
+ "unplanned_depletions": 0,
+ "planned_swaps": 5,
+ "p2_fires": 5,
+ "max_gap_s": 460.0,
+ "mean_gap_s": 113.88636363636364,
+ "n_gaps": 44,
+ "tower_travel_km": 8.635414211177583,
+ "events": [
+  {
+   "t": 109.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 47.18,
+   "risk": 0.5029,
+   "tte_mean": 598.9,
+   "tte_std": 147.5,
+   "served": [
+    3
+   ]
+  },
+  {
+   "t": 109.0,
+   "type": "planned_swap_start",
+   "tower": "1",
+   "pct": 47.2,
+   "handover_s": 0.0
+  },
+  {
+   "t": 137.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 47.24,
+   "risk": 0.5008,
+   "tte_mean": 599.7,
+   "tte_std": 147.7,
+   "served": [
+    4,
+    2
+   ]
+  },
+  {
+   "t": 158.5,
+   "type": "planned_swap_start",
+   "tower": "2",
+   "pct": 45.5,
+   "handover_s": 21.5
+  },
+  {
+   "t": 229.0,
+   "type": "swap_done",
+   "tower": "1",
+   "reason": "P2"
+  },
+  {
+   "t": 278.5,
+   "type": "swap_done",
+   "tower": "2",
+   "reason": "P2"
+  },
+  {
+   "t": 750.0,
+   "type": "p2_fire",
+   "tower": "0",
+   "pct": 47.2,
+   "risk": 0.5022,
+   "tte_mean": 599.2,
+   "tte_std": 147.6,
+   "served": [
+    1
+   ]
+  },
+  {
+   "t": 757.0,
+   "type": "planned_swap_start",
+   "tower": "0",
+   "pct": 46.5,
+   "handover_s": 7.0
+  },
+  {
+   "t": 772.0,
+   "type": "p2_fire",
+   "tower": "2",
+   "pct": 47.25,
+   "risk": 0.5005,
+   "tte_mean": 599.8,
+   "tte_std": 147.8,
+   "served": [
+    2
+   ]
+  },
+  {
+   "t": 772.0,
+   "type": "planned_swap_start",
+   "tower": "2",
+   "pct": 47.3,
+   "handover_s": 0.0
+  },
+  {
+   "t": 877.0,
+   "type": "swap_done",
+   "tower": "0",
+   "reason": "P2"
+  },
+  {
+   "t": 892.0,
+   "type": "swap_done",
+   "tower": "2",
+   "reason": "P2"
+  },
+  {
+   "t": 944.0,
+   "type": "p2_fire",
+   "tower": "1",
+   "pct": 47.24,
+   "risk": 0.5008,
+   "tte_mean": 599.7,
+   "tte_std": 147.7,
+   "served": [
+    3
+   ]
+  },
+  {
+   "t": 944.0,
+   "type": "planned_swap_start",
+   "tower": "1",
+   "pct": 47.2,
+   "handover_s": 0.0
+  },
+  {
+   "t": 1064.0,
+   "type": "swap_done",
+   "tower": "1",
+   "reason": "P2"
+  }
+ ]
+}

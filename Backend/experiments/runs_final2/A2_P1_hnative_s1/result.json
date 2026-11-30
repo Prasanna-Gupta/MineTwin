@@ -1,0 +1,41 @@
+{
+ "arm": "A2_P1",
+ "seed": 1,
+ "horizon": "native",
+ "duration_s": 1800.0,
+ "coverage_pct": 49.20880428316478,
+ "outage_truck_s": 4269.0,
+ "unplanned_depletions": 2,
+ "planned_swaps": 0,
+ "p2_fires": 0,
+ "max_gap_s": 492.0,
+ "mean_gap_s": 88.9375,
+ "n_gaps": 48,
+ "tower_travel_km": 11.066937796307347,
+ "events": [
+  {
+   "t": 806.1,
+   "type": "unplanned_depletion",
+   "tower": "0",
+   "during_handover": false
+  },
+  {
+   "t": 926.1,
+   "type": "swap_done",
+   "tower": "0",
+   "reason": "depleted"
+  },
+  {
+   "t": 1203.1,
+   "type": "unplanned_depletion",
+   "tower": "2",
+   "during_handover": false
+  },
+  {
+   "t": 1323.1,
+   "type": "swap_done",
+   "tower": "2",
+   "reason": "depleted"
+  }
+ ]
+}
